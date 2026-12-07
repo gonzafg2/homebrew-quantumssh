@@ -34,26 +34,26 @@ class Quantumssh < Formula
     depends_on QuantumsshSupportTier
 
     on_arm do
-      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.3/quantumssh-0.4.3-aarch64-apple-darwin.tar.gz"
-      sha256 "1c1287c6c014dbc9bf3dd5f9d3d61d33292580bef1b542cea815c66f25eb8f6d"
+      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.4/quantumssh-0.4.4-aarch64-apple-darwin.tar.gz"
+      sha256 "717156b384cf599b166b3b441bcd29aea178d682e256a30bf21be19b9f64e865"
     end
     # The formula must load on every platform (`brew readall`), so Intel
     # macOS names the arm64 tarball; QuantumsshSupportTier stops the
     # install before it is downloaded.
     on_intel do
-      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.3/quantumssh-0.4.3-aarch64-apple-darwin.tar.gz"
-      sha256 "1c1287c6c014dbc9bf3dd5f9d3d61d33292580bef1b542cea815c66f25eb8f6d"
+      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.4/quantumssh-0.4.4-aarch64-apple-darwin.tar.gz"
+      sha256 "717156b384cf599b166b3b441bcd29aea178d682e256a30bf21be19b9f64e865"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.3/quantumssh-0.4.3-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "42d1d80658263455f4cdd93f4bfa863f7a8401d2a14768b15d519523a055671b"
+      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.4/quantumssh-0.4.4-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "291ec4d975d9d69d26898325120f252fbce2285fcea3a254eeaffd60a261ebd8"
     end
     on_arm do
-      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.3/quantumssh-0.4.3-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "c09cfe41d753a4622852862a1fbdadfe01d5def1ad82d8d42bd22562e98823ba"
+      url "https://github.com/gonzafg2/quantumssh/releases/download/v0.4.4/quantumssh-0.4.4-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "570502b6099a604f3d20de074d8102914df142fc54a89386b859b33eb1a97dbf"
     end
   end
 
