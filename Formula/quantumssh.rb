@@ -91,8 +91,9 @@ class Quantumssh < Formula
     error_log_path var/"log/quantumssh.log"
   end
 
+  # A single-quoted heredoc: the shell's backslashes reach the user as written.
   def caveats
-    <<~EOS
+    <<~'EOS'
       This is a single-user evaluation path, not the supported deployment.
       Under `brew services` the server runs as your account, unlike the
       dedicated service account of the Linux guide (ADR-0016): your account
@@ -111,9 +112,20 @@ class Quantumssh < Formula
       account: hence the chmod.
 
       Clients need OpenSSH 10.6 or newer. On macOS, install Homebrew's and
-      unlink it, so the system ssh stays in place, then run it by full path:
+      unlink it, so the system ssh stays in place, then run it by full path.
+      Trust the host key in a known_hosts file of the evaluation's own and
+      pin what the client accepts, so nothing is written under ~/.ssh:
         brew install openssh && brew unlink openssh
-        "$(brew --prefix openssh)/bin/ssh" -p 2222 localhost
+        E="$(brew --prefix)/etc/quantumssh"
+        printf '[127.0.0.1]:2222 %s\n' \
+          "$(cut -d' ' -f1-2 "$E/ssh_host_mldsa44_ed25519_key.pub")" > "$E/known_hosts"
+        "$(brew --prefix openssh)/bin/ssh" -p 2222 \
+          -o HostKeyAlgorithms=ssh-mldsa44-ed25519 \
+          -o KexAlgorithms=mlkem768x25519-sha256 \
+          -o StrictHostKeyChecking=yes \
+          -o UserKnownHostsFile="$E/known_hosts" "$USER@127.0.0.1"
+      What each option does, and how to stop and remove the evaluation:
+        https://github.com/gonzafg2/quantumssh/blob/main/docs/deployment.md#12-homebrew-a-single-user-evaluation-path
       If ~/.ssh/config sets UseKeychain, put `IgnoreUnknown UseKeychain` on
       its first line: only Apple's ssh knows that option.
     EOS
